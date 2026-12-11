@@ -13,7 +13,7 @@ const t = (key) => app.translator.trans(`ernestdefoe-header-nav.admin.${key}`);
  * Any registered setting makes core draw "Save Changes" and "Reset Settings"
  * under it — two buttons here that would save and reset nothing.
  */
-class HeaderNavPage extends ExtensionPage {
+export default class HeaderNavPage extends ExtensionPage {
   content() {
     return (
       <div className="ExtensionPage-settings">
@@ -29,7 +29,3 @@ class HeaderNavPage extends ExtensionPage {
     );
   }
 }
-
-app.initializers.add('ernestdefoe-header-nav', () => {
-  app.registry.for('ernestdefoe-header-nav').registerPage(HeaderNavPage);
-});

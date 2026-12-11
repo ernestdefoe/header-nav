@@ -152,8 +152,6 @@ app.initializers.add('ernestdefoe-header-nav', () => {
         );
       });
   });
-
-  app.routes['ernestdefoe-header-nav.editor'] = { path: '/header-nav', component: () => import('./forum/components/HeaderNavEditor') };
 });
 
 /*
