@@ -166,7 +166,7 @@
   overscroll-behavior: contain;
   box-sizing: border-box;
   padding: var(--hm-gap);
-  text-align: left;
+  text-align: start;
   white-space: normal;
   font-size: 14px;
   font-weight: normal;
@@ -246,7 +246,7 @@
   &:has(> .HeaderMega-close:only-child) {
     position: absolute;
     top: 6px;
-    right: 6px;
+    inset-inline-end: 6px;
     margin: 0;
   }
 }
@@ -273,14 +273,14 @@
 
 .HeaderMega-search {
   flex: 0 1 240px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .HeaderMega-close {
-  margin-left: auto;
+  margin-inline-start: auto;
 
   .HeaderMega-search + & {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 }
 
@@ -289,7 +289,8 @@
   align-items: center;
   gap: 10px;
   margin-bottom: var(--hm-gap);
-  padding: 6px 6px 6px 14px;
+  padding-block: 6px;
+  padding-inline: 14px 6px;
   border-radius: 8px;
   background: ~"color-mix(in srgb, var(--primary-color) 12%, transparent)";
 
@@ -350,7 +351,7 @@
   border-radius: 8px;
   background: none;
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
 
@@ -416,7 +417,7 @@
 
 .HeaderMega-badge {
   display: inline-block;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 1px 7px;
   border-radius: 999px;
   vertical-align: 1px;
@@ -494,14 +495,14 @@
   flex: 1 1 auto;
 
   strong {
-    margin-right: 6px;
+    margin-inline-end: 6px;
   }
 }
 
 // Dividers between columns, separators between links.
 .HeaderMega--dividers .HeaderMega-col + .HeaderMega-col {
-  padding-left: var(--hm-gap);
-  border-left: var(--hm-div) solid var(--hm-div-color, var(--control-bg));
+  padding-inline-start: var(--hm-gap);
+  border-inline-start: var(--hm-div) solid var(--hm-div-color, var(--control-bg));
 }
 
 .HeaderMega--seps .HeaderMega-links > li + li {
@@ -520,7 +521,7 @@
 
 .HeaderMega-mark {
   position: absolute;
-  right: -0.1em;
+  inset-inline-end: -0.1em;
   bottom: -0.15em;
   font-size: var(--hm-mark-size);
   opacity: var(--hm-mark-opacity);
@@ -558,8 +559,8 @@
 }
 
 .HeaderMega--rails .HeaderMega-cat {
-  padding-left: 14px;
-  border-left: 3px solid var(--hm-accent);
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--hm-accent);
 }
 
 .HeaderMega--bands .HeaderMega-catTitle {
@@ -595,6 +596,11 @@
 
 .HeaderMega--band-gradient .HeaderMega-catTitle {
   background: linear-gradient(90deg, var(--hm-accent), ~"color-mix(in srgb, var(--hm-accent) 25%, transparent)");
+
+  // The band fades toward the end of the title: leftward in a right-to-left forum.
+  &:dir(rtl) {
+    background: linear-gradient(270deg, var(--hm-accent), ~"color-mix(in srgb, var(--hm-accent) 25%, transparent)");
+  }
 }
 
 /*
@@ -742,8 +748,8 @@
   }
 
   .HeaderMega-col + .HeaderMega-col {
-    padding-left: 0;
-    border-left: 0;
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 
   &.HeaderMega--dividers .HeaderMega-col + .HeaderMega-col {
@@ -763,8 +769,8 @@
 // Core hangs the "…" menu leftwards from its toggle; widened by an open
 // section it would run off the screen, so it hangs rightwards meanwhile.
 .OverflowingList-dropdown .Dropdown-menu:has(.HeaderMega--inline) {
-  right: auto;
-  left: 0;
+  inset-inline-end: auto;
+  inset-inline-start: 0;
 }
 
 // The same "…" menu with a big section open can outgrow the screen; it
@@ -817,7 +823,7 @@
   }
 
   .App-drawer .HeaderMega-caret {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   // Outranks the stacked layout's grid above.
@@ -833,3 +839,9 @@
 
 // The editor's own styles (/header-nav) travel with its lazy chunk:
 // js/src/forum/editor/styles.js.
+
+// "Go to" and back arrows point the reading way: mirrored in a right-to-left forum, as core's back button is.
+.HeaderMega-all .fa-arrow-right,
+.MegaBuilder-bar .fa-arrow-left {
+  &:dir(rtl) { transform: rotateY(180deg); }
+}
