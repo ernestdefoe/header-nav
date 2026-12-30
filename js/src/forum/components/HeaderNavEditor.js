@@ -556,7 +556,9 @@ export default class HeaderNavEditor extends Page {
 
     const body = { 'ernestdefoe-header-nav.config': JSON.stringify(cfg) };
     // Only once loaded: otherwise this save would wipe menus it never saw.
-    if (this.mega) body[MEGA_KEY] = this.mega.length ? serialise({ menus: this.mega }) : '';
+    // 🚨 As an object, not as text: since 2.1.1 Flarum refuses a setting of more than
+    // 65,000 characters before our own check can store it deflated.
+    if (this.mega) body[MEGA_KEY] = this.mega.length ? JSON.parse(serialise({ menus: this.mega })) : '';
 
     const apiUrl = app.forum.attribute('apiUrl');
 

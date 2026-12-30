@@ -101,7 +101,7 @@ class MegaMenusTest extends TestCase
     {
         return $this->send($this->request('POST', '/api/settings', [
             'authenticatedAs' => $actor,
-            'json' => [self::KEY => is_string($config) ? $config : json_encode($config)],
+            'json' => [self::KEY => $config], // an array, as the editor sends it
         ]));
     }
 
@@ -212,6 +212,13 @@ class MegaMenusTest extends TestCase
         $section = json_decode($this->stored(), true)['menus'][0]['sections'][0];
         $this->assertSame('Community', $section['title']);
         $this->assertSame('/p/privacy', $section['links'][0]['href']);
+    }
+
+    #[Test]
+    public function a_configuration_sent_as_text_is_taken_too()
+    {
+        $this->assertSame(204, $this->save(json_encode(['menus' => [self::menu()]]))->getStatusCode());
+        $this->assertCount(1, $this->forum()['headerNavMega']);
     }
 
     #[Test]
